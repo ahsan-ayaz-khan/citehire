@@ -61,6 +61,16 @@ npm run demo-files
 
 Extractions are cached by file hash, prompt version and model. Re-uploading the same resumes costs nothing and gives identical results.
 
+### Deploy on Render (free)
+
+The repo includes a Render Blueprint ([render.yaml](render.yaml)).
+
+1. In Render, choose **New → Blueprint** and select this repository.
+2. When prompted, enter `OPENROUTER_API_KEY`.
+3. Render runs `npm ci --include=dev && npm run build`, then `npm start`. The app is served at the service URL, and `/api/rules` is the health check.
+
+On the free plan, the instance has no persistent disk and sleeps after 15 minutes without traffic. The batch, cached extractions and corrections are reset when it restarts, redeploys or wakes up. Open the link once to wake it (about a minute), then upload the resumes. For data that survives restarts, use a paid instance with a disk and set `CITEHIRE_DATA_DIR` to the disk's mount path.
+
 ## How it works
 
 ```

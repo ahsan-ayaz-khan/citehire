@@ -1,0 +1,20 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Free web service. Free instances have no persistent disk and sleep after 15 minutes
+# without traffic, so the batch, cached extractions and corrections log are reset
+# whenever the service restarts, redeploys or wakes up.
+services:
+  - type: web
+    name: citehire
+    runtime: node
+    plan: free
+    # tsx (runs the server) and vite (builds the UI) are dev dependencies.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/rules
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: OPENROUTER_API_KEY
+        sync: false # entered in the Render dashboard, never committed
+      - key: CITEHIRE_MODEL
+        value: claude-haiku-5-5
